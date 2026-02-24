@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veiga Law | Contabilidade & Auditoria de Elite</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@200;300;400;500;600;700;800&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --veiga-blue: #207ca5;
+            --veiga-blue-light: #ddecf4;
+            --veiga-bg: #f5f4f0; 
+            --veiga-white: #ffffff;
+            --veiga-text: #000000; 
+            --veiga-accent: #e1ded6;
+            --soft-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            --blue-shadow: 0 15px 35px rgba(32, 124, 165, 0.1);
+            --font-serif: 'EB Garamond', serif;
+            --font-heading: 'Cinzel', serif;
+            --font-sans: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--veiga-bg);
+            color: var(--veiga-text);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            font-size: 1.3rem;
+            cursor: none;
+        }
+
+        /* ========================
+           CUSTOM CURSOR
+        ======================== */
+        .cursor-dot {
+            width: 8px; height: 8px;
+            background: var(--veiga-blue);
+            border-radius: 50%;
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 99999;
+            transform: translate(-50%, -50%);
+            transition: transform 0.08s ease, width 0.3s var(--ease), height 0.3s var(--ease), background 0.3s;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1.5px solid var(--veiga-blue);
+            border-radius: 50%;
+            position: fixed;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 99998;
+            transform: translate(-50%, -50%);
+            transition: transform 0.18s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease), opacity 0.3s, border-color 0.3s;
+            opacity: 0.6;
+        }
+        .cursor-dot.hovering { width: 12px; height: 12px; background: var(--veiga-blue); }
+        .cursor-ring.hovering { width: 60px; height: 60px; opacity: 0.3; border-color: var(--veiga-blue); }
+
+        /* ========================
+           SCROLL PROGRESS BAR
+        ======================== */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            width: 0%;
+            background: linear-gradient(90deg, var(--veiga-blue), #5db5d4);
+            z-index: 9999;
+            transition: width 0.1s linear;
+        }
+
+        /* ========================
+           NOISE TEXTURE
+        ======================== */
+        body::after {
+            content: "";
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://grainy-gradients.vercel.app/noise.svg');
+            opacity: 0.04;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        .container { max-width: 1700px; margin: 0 auto; padding: 0 5%; }
+
+        /* ========================
+           NAVIGATION
+        ======================== */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%; padding: 35px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000;
+            transition: all 0.5s var(--ease);
+        }
+        .nav.scrolled {
+            background: rgba(245, 244, 240, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--veiga-accent);
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+            color: var(--veiga-text);
+            text-decoration: none;
+            font-weight: 700;
+        }
+        .logo span { color: var(--veiga-blue); }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--veiga-text);
+            text-decoration: none;
+            opacity: 0.7;
+            transition: 0.3s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--veiga-blue);
+            transition: width 0.4s var(--ease);
+        }
+        .nav-links a:hover { opacity: 1; color: var(--veiga-blue); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-cta {
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--veiga-white);
+            background: var(--veiga-blue);
+            text-decoration: none;
+            padding: 14px 30px;
+            transition: 0.4s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-cta::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: rgba(255,255,255,0.15);
+            transition: left 0.4s var(--ease);
+        }
+        .nav-cta:hover::before { left: 0; }
+        .nav-cta:hover { transform: translateY(-3px); box-shadow: var(--blue-shadow); }
+
+        /* ========================
+           HERO
+        ======================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            background: var(--veiga-bg);
+            padding: 120px 0;
+            overflow: hidden;
+        }
+
+        .hero-bg-fx {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 70% 20%, #ddecf4 0%, transparent 60%),
+                        radial-gradient(circle at 20% 80%, #e8e6df 0%, transparent 60%);
+            z-index: 0;
+            animation: softPulse 20s infinite alternate linear;
+        }
+
+        @keyframes softPulse {
+            0% { transform: scale(1) translate(0, 0); }
+            50% { transform: scale(1.1) translate(2%, 2%); }
+            100% { transform: scale(1) translate(-1%, 1%); }
+        }
+
+        /* Floating particles */
+        .hero-particles {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--veiga-blue);
+            opacity: 0;
+            animation: floatParticle var(--dur, 15s) var(--delay, 0s) infinite ease-in-out;
+        }
+        @keyframes floatParticle {
+            0% { transform: translateY(110vh) translateX(0) scale(0); opacity: 0; }
+            10% { opacity: var(--op, 0.04); }
+            90% { opacity: var(--op, 0.04); }
+            100% { transform: translateY(-10vh) translateX(var(--drift, 40px)) scale(1); opacity: 0; }
+        }
+
+        /* Hero title — word reveal */
+        .hero-title {
+            position: relative; z-index: 1;
+            font-family: var(--font-serif);
+            font-size: clamp(3.2rem, 8.5vw, 8.5rem);
+            font-weight: 400;
+            line-height: 0.95;
+            max-width: 1450px;
+            margin-bottom: 60px;
+            letter-spacing: -3px;
+            color: var(--veiga-text);
+        }
+        .hero-title em { font-style: italic; color: var(--veiga-blue); font-weight: 400; }
+
+        .word-wrap { overflow: hidden; display: inline-block; vertical-align: bottom; }
+        .word-inner {
+            display: inline-block;
+            transform: translateY(110%);
+            opacity: 0;
+            animation: wordReveal 1.1s var(--ease) forwards;
+        }
+        @keyframes wordReveal {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .hero-sub {
+            position: relative; z-index: 1;
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 100px;
+            align-items: flex-end;
+        }
+        .hero-description {
+            color: var(--veiga-text);
+            font-size: 1.7rem;
+            font-weight: 300;
+            max-width: 850px;
+            line-height: 1.4;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1.2s 1.4s var(--ease) forwards;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Magnetic CTA */
+        .cta-main {
+            padding: 28px 75px;
+            background: var(--veiga-blue);
+            color: var(--veiga-white);
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.95rem;
+            letter-spacing: 4px;
+            text-decoration: none;
+            transition: box-shadow 0.4s var(--ease), transform 0.15s var(--ease);
+            display: inline-flex;
+            align-items: center;
+            gap: 20px;
+            border: none;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: fadeUp 1.2s 1.7s var(--ease) forwards;
+        }
+        .cta-main::before {
+            content: '';
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 0; height: 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s var(--ease), height 0.6s var(--ease);
+        }
+        .cta-main:hover::before { width: 400px; height: 400px; }
+        .cta-main:hover { box-shadow: 0 25px 50px rgba(32,124,165,0.35); }
+        .cta-main .arrow-icon {
+            transition: transform 0.4s var(--ease);
+        }
+        .cta-main:hover .arrow-icon { transform: translateX(8px); }
+
+        /* ========================
+           SECTIONS
+        ======================== */
+        section { padding: 180px 0; position: relative; }
+
+        .eyebrow {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            color: var(--veiga-blue);
+            margin-bottom: 50px;
+            display: flex; align-items: center; gap: 25px;
+        }
+        .eyebrow::after { content: ""; width: 0; height: 1.5px; background: var(--veiga-blue); opacity: 0.5; transition: width 1s 0.3s var(--ease); }
+        .eyebrow.visible::after { width: 70px; }
+
+        .section-heading {
+            font-family: var(--font-serif);
+            font-size: clamp(3rem, 6vw, 5rem);
+            line-height: 1.05;
+            margin-bottom: 60px;
+            letter-spacing: -1px;
+            color: var(--veiga-text);
+        }
+
+        /* ========================
+           STATS — Counter animation
+        ======================== */
+        .stats-section {
+            background: var(--veiga-blue);
+            padding: 120px 0;
+            color: var(--veiga-white);
+        }
+        .stat-line {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+        }
+        .stat-item { text-align: center; border-left: 1px solid rgba(255,255,255,0.2); }
+        .stat-item:first-child { border-left: none; }
+        .stat-item h5 {
+            font-family: var(--font-heading);
+            font-size: 5.5rem;
+            color: var(--veiga-white);
+            line-height: 1;
+            margin-bottom: 15px;
+            transition: transform 0.6s var(--ease);
+        }
+        .stat-item:hover h5 { transform: scale(1.08); }
+        .stat-item span { font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.8); font-weight: 800; }
+
+        /* Shimmer line that sweeps through on reveal */
+        .stat-item { position: relative; overflow: hidden; }
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 60%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+            transition: left 0.8s var(--ease);
+        }
+        .stat-item.visible::before { left: 150%; }
+
+        /* ========================
+           SPECIALTIES GRID
+        ======================== */
+        .spec-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 100px;
+        }
+        .spec-node {
+            background: var(--veiga-white);
+            padding: 50px 30px;
+            border: none;
+            transition: all 0.5s var(--ease);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 220px;
+            box-shadow: var(--soft-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        .spec-node::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0;
+            width: 0; height: 2px;
+            background: var(--veiga-blue);
+            transition: width 0.5s var(--ease);
+        }
+        .spec-node:hover::after { width: 100%; }
+        .spec-node:hover { 
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(32, 124, 165, 0.08);
+        }
+        .spec-node svg { color: var(--veiga-blue); margin-bottom: 25px; transition: transform 0.5s var(--ease), color 0.3s; }
+        .spec-node:hover svg { transform: scale(1.2) rotate(-5deg); }
+        .spec-node h3 { font-family: var(--font-heading); font-size: 0.75rem; letter-spacing: 2px; color: var(--veiga-text); line-height: 1.4; }
+
+        /* ========================
+           PROBLEM SECTION
+        ======================== */
+        .problem-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 120px;
+        }
+        .problem-list { display: flex; flex-direction: column; gap: 20px; }
+        .problem-item {
+            padding: 50px 0;
+            border-bottom: 1px solid var(--veiga-accent);
+            display: flex; gap: 40px;
+            transition: 0.5s var(--ease);
+            position: relative;
+        }
+        .problem-item::before {
+            content: '';
+            position: absolute;
+            left: 0; bottom: -1px;
+            width: 0; height: 1px;
+            background: var(--veiga-blue);
+            transition: width 0.6s var(--ease);
+        }
+        .problem-item:hover { transform: translateX(20px); }
+        .problem-item:hover::before { width: 100%; }
+        .icon-premium { color: var(--veiga-blue); flex-shrink: 0; transition: transform 0.4s var(--ease); }
+        .problem-item:hover .icon-premium { transform: rotate(10deg) scale(1.1); }
+        .problem-content h4 { font-family: var(--font-heading); font-size: 1.1rem; margin-bottom: 20px; color: var(--veiga-text); letter-spacing: 2px; }
+        .problem-content p { color: var(--veiga-text); font-size: 1.25rem; font-weight: 300; opacity: 0.9; }
+
+        /* ========================
+           SOLUTIONS (01-06)
+        ======================== */
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 100px;
+        }
+        .solution-node {
+            background: var(--veiga-white);
+            padding: 80px 50px;
+            transition: all 0.6s var(--ease);
+            box-shadow: var(--soft-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        /* Corner accent */
+        .solution-node::before {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 0; height: 0;
+            border-style: solid;
+            border-width: 0 40px 40px 0;
+            border-color: transparent var(--veiga-blue-light) transparent transparent;
+            transition: border-width 0.4s var(--ease);
+        }
+        .solution-node:hover::before { border-width: 0 60px 60px 0; }
+        .solution-node:hover { transform: translateY(-12px); box-shadow: 0 40px 80px rgba(0,0,0,0.05); }
+        .solution-node .num { font-size: 0.8rem; font-weight: 900; color: var(--veiga-blue); letter-spacing: 5px; margin-bottom: 40px; display: block;}
+        .solution-node h3 { font-family: var(--font-serif); font-size: 2.1rem; margin-bottom: 25px; font-weight: 400; line-height: 1.1; color: var(--veiga-text); }
+        .solution-node p { color: var(--veiga-text); font-size: 1.1rem; font-weight: 400; opacity: 0.85; }
+
+        /* ========================
+           DIFFERENTIATORS
+        ======================== */
+        .diff-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 120px;
+            margin-top: 80px;
+        }
+        .diff-card { display: flex; gap: 40px; transition: transform 0.4s var(--ease); }
+        .diff-card:hover { transform: translateX(10px); }
+        .diff-card h4 { font-family: var(--font-heading); font-size: 1.1rem; color: var(--veiga-blue); margin-bottom: 20px; letter-spacing: 2px; }
+        .diff-card p { font-size: 1.2rem; color: var(--veiga-text); font-weight: 300; opacity: 0.9; }
+        .diff-card .icon-premium {
+            transition: transform 0.6s var(--ease), color 0.3s;
+        }
+        .diff-card:hover .icon-premium { transform: rotate(-10deg) scale(1.1); color: var(--veiga-blue); }
+
+        /* ========================
+           FAQ
+        ======================== */
+        .faq-container { max-width: 1200px; margin: 100px auto 0; }
+        .faq-block { 
+            margin-bottom: 25px; 
+            padding: 50px; 
+            background: var(--veiga-white); 
+            cursor: none;
+            transition: 0.4s var(--ease);
+            box-shadow: var(--soft-shadow);
+            border-left: 3px solid transparent;
+        }
+        .faq-block:hover { border-left-color: var(--veiga-blue); transform: scale(1.01); }
+        .faq-block h4 { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 400; display: flex; justify-content: space-between; align-items: center; color: var(--veiga-text); }
+        .faq-block h4::after { content: "+"; color: var(--veiga-blue); font-weight: 200; font-size: 2.5rem; transition: transform 0.4s var(--ease), content 0.1s; }
+        .faq-block.active h4::after { content: "−"; transform: rotate(180deg); }
+        .faq-block p { color: var(--veiga-text); font-size: 1.4rem; margin-top: 30px; font-weight: 400; display: none; line-height: 1.8; overflow: hidden; }
+        .faq-block.active p { display: block; animation: faqReveal 0.5s var(--ease); }
+
+        @keyframes faqReveal {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ========================
+           FINAL CTA
+        ======================== */
+        .final-cta {
+            text-align: center;
+            background: linear-gradient(135deg, #ddecf4 0%, #f5f4f0 100%);
+            padding: 180px 0;
+            color: var(--veiga-text);
+        }
+        .final-cta h2 { font-family: var(--font-serif); font-size: clamp(3.5rem, 8vw, 8.5rem); margin-bottom: 60px; line-height: 1; letter-spacing: -3px; }
+        .final-cta h2 em { color: var(--veiga-blue); font-style: italic; font-weight: 400; }
+
+        /* ========================
+           LOCATIONS
+        ======================== */
+        .footer-locations { background: #edebe4; padding: 100px 0; border-top: 1px solid var(--veiga-accent); }
+        .loc-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 40px; }
+        .loc-card {
+            transition: transform 0.4s var(--ease);
+        }
+        .loc-card:hover { transform: translateY(-6px); }
+        .loc-card strong { font-family: var(--font-heading); font-size: 0.8rem; color: var(--veiga-blue); display: block; margin-bottom: 15px; letter-spacing: 2px;}
+        .loc-card p { font-size: 0.9rem; color: var(--veiga-text); font-weight: 600; line-height: 1.6; }
+
+        footer {
+            padding: 80px 0;
+            background: #edebe4;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            color: var(--veiga-text);
+            text-transform: uppercase;
+            border-top: 1px solid rgba(0,0,0,0.05);
+        }
+
+        /* ========================
+           REVEAL SYSTEM
+        ======================== */
+        .reveal { opacity: 0; transform: translateY(60px); transition: opacity 1s var(--ease), transform 1.5s var(--ease); }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Staggered children */
+        .stagger-children > * {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+        }
+        .stagger-children.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.05s; }
+        .stagger-children.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.15s; }
+        .stagger-children.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.25s; }
+        .stagger-children.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.35s; }
+        .stagger-children.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.45s; }
+        .stagger-children.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.55s; }
+        .stagger-children.visible > *:nth-child(7) { opacity: 1; transform: none; transition-delay: 0.65s; }
+        .stagger-children.visible > *:nth-child(8) { opacity: 1; transform: none; transition-delay: 0.75s; }
+        .stagger-children.visible > *:nth-child(9) { opacity: 1; transform: none; transition-delay: 0.85s; }
+        .stagger-children.visible > *:nth-child(10) { opacity: 1; transform: none; transition-delay: 0.95s; }
+        .stagger-children.visible > *:nth-child(11) { opacity: 1; transform: none; transition-delay: 1.05s; }
+        .stagger-children.visible > *:nth-child(12) { opacity: 1; transform: none; transition-delay: 1.15s; }
+        .stagger-children.visible > *:nth-child(13) { opacity: 1; transform: none; transition-delay: 1.25s; }
+
+        /* ========================
+           MEDIA QUERIES
+        ======================== */
+        @media (max-width: 1200px) {
+            .problem-layout, .hero-sub, .solutions-grid, .diff-grid, .loc-grid, .spec-grid { grid-template-columns: 1fr 1fr; gap: 60px; }
+            .stat-line { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .hero-title { font-size: 3.8rem; }
+            .stat-line, .spec-grid, .problem-layout, .solutions-grid, .loc-grid, .diff-grid { grid-template-columns: 1fr; }
+            section { padding: 120px 0; }
+            .cursor-dot, .cursor-ring { display: none; }
+            body { cursor: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cursor -->
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <nav class="nav" id="mainNav">
+        <a href="#" class="logo">VEIGA<span>LAW</span></a>
+        <div class="nav-links">
+            <a href="#problemas">O Problema</a>
+            <a href="#especialidades">Especialidades</a>
+            <a href="#solucoes">Soluções</a>
+            <a href="#diferenciais">Diferenciais</a>
+        </div>
+        <a href="#whatsapp" class="nav-cta">Diagnóstico Grátis</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-bg-fx"></div>
+        <div class="hero-particles" id="heroParticles"></div>
+        <div class="container">
+            <div>
+                <span class="eyebrow visible" style="animation: fadeUp 1s 0.2s var(--ease) both;">17 anos de excelência comprovada</span>
+                <h1 class="hero-title" id="heroTitle">Sua empresa está <em>realmente</em> em compliance fiscal?</h1>
+            </div>
+            <div class="hero-sub">
+                <p class="hero-description">
+                    Descubra passivos tributários ocultos, recupere créditos esquecidos e tenha a certeza absoluta de que sua empresa está 100% protegida — com uma contabilidade inspirada nos padrões das Big4.
+                </p>
+                <div style="opacity: 0; animation: fadeUp 1.2s 1.7s var(--ease) forwards;">
+                    <a href="#whatsapp" class="cta-main" id="mainCTA">
+                        Falar no WhatsApp
+                        <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <div class="stats-section" id="resultados">
+        <div class="container">
+            <div class="stat-line stagger-children">
+                <div class="stat-item">
+                    <h5 data-target="17" data-suffix="+">0</h5>
+                    <span>Anos de mercado</span>
+                </div>
+                <div class="stat-item">
+                    <h5 data-target="0">0</h5>
+                    <span>Sinistros ou ações</span>
+                </div>
+                <div class="stat-item">
+                    <h5 data-target="10" data-suffix="+">0</h5>
+                    <span>Anos na mesma sede</span>
+                </div>
+                <div class="stat-item">
+                    <h5 data-target="100" data-suffix="%">0</h5>
+                    <span>Compliance</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- THE PROBLEM -->
+    <section id="problemas">
+        <div class="container">
+            <div class="reveal">
+                <span class="eyebrow">Análise de Risco</span>
+                <h2 class="section-heading">A maioria das empresas não sabe que está vulnerável</h2>
+                <p style="color: var(--veiga-text); font-size: 1.5rem; font-weight: 300; margin-bottom: 80px; max-width: 1000px;">Erros tributários silenciosos podem custar milhões. Veja se você se identifica com algum destes cenários:</p>
+            </div>
+            
+            <div class="problem-layout">
+                <div class="problem-list">
+                    <div class="problem-item reveal">
+                        <div class="icon-premium">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Passivos tributários ocultos</h4>
+                            <p>Tributos calculados incorretamente se acumulam durante anos. Quando a fiscalização chega, o prejuízo é devastador — com juros e multas que podem inviabilizar o negócio.</p>
+                        </div>
+                    </div>
+                    <div class="problem-item reveal">
+                        <div class="icon-premium">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Tributos pagos a mais</h4>
+                            <p>Sua empresa pode estar pagando mais do que deve e nem sabe. Créditos tributários não aproveitados representam dinheiro deixado na mesa todos os meses.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="problem-list">
+                    <div class="problem-item reveal">
+                        <div class="icon-premium">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Obrigações acessórias incorretas</h4>
+                            <p>Declarações entregues com erros ou fora do prazo geram multas automáticas e aumentam o risco de autuação. É a porta de entrada para problemas maiores.</p>
+                        </div>
+                    </div>
+                    <div class="problem-item reveal">
+                        <div class="icon-premium">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Despreparado para a reforma tributária</h4>
+                            <p>A reforma tributária vai mudar completamente as regras do jogo. Quem não se preparar agora vai enfrentar caos operacional e perda de margem.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SPECIALTIES -->
+    <section id="especialidades" style="background: var(--veiga-white);">
+        <div class="container">
+            <div class="reveal">
+                <span class="eyebrow">Expertise</span>
+                <h2 class="section-heading">Nossas Especialidades</h2>
+            </div>
+            <div class="spec-grid stagger-children">
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3>TRIBUTÁRIO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>SOCIETÁRIO E M&A</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18M3 9h18"/></svg><h3>CÍVEL ESTRATÉGICO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><h3>RELAÇÃO DE TRABALHO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/></svg><h3>GESTÃO PATRIMONIAL</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg><h3>MERCADO DE CAPITAIS</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><h3>DIGITAL E LGPD</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><h3>PROPRIEDADE INTELECTUAL</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M6 3h12l4 6-10 12L2 9z"/></svg><h3>ESPORTES E ENTRETENIMENTO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><h3>AGRONEGÓCIO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg><h3>AMBIENTAL</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><h3>REGULATÓRIO</h3></div>
+                <div class="spec-node"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><h3>PRÓ BONO</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTIONS -->
+    <section id="solucoes">
+        <div class="container">
+            <div class="reveal" style="text-align: center; max-width: 1100px; margin: 0 auto;">
+                <span class="eyebrow" style="justify-content: center;">Assessoria Sob Medida</span>
+                <h2 class="section-heading">Contabilidade artesanal com rigor de auditoria</h2>
+                <p style="color: var(--veiga-text); font-size: 1.5rem; font-weight: 300; margin-top: 30px;">Cada empresa recebe atenção individualizada. Não usamos fórmulas genéricas — criamos soluções sob medida.</p>
+            </div>
+            <div class="solutions-grid stagger-children">
+                <div class="solution-node">
+                    <span class="num">01 / FISCAL</span>
+                    <h3>Compliance Fiscal Completo</h3>
+                    <p>Garantimos que sua empresa esteja 100% em conformidade com todas as obrigações fiscais. Identificamos e corrigimos inconsistências antes que se tornem problemas.</p>
+                </div>
+                <div class="solution-node">
+                    <span class="num">02 / CAPITAL</span>
+                    <h3>Recuperação de Créditos</h3>
+                    <p>Rastreamos tributos pagos indevidamente e créditos não aproveitados. Recuperamos valores em dinheiro ou crédito que impactam diretamente seu caixa.</p>
+                </div>
+                <div class="solution-node">
+                    <span class="num">03 / TRANSIÇÃO</span>
+                    <h3>Assessoria para Reforma Tributária</h3>
+                    <p>Preparamos sua operação para as novas regras. Recalculamos e reprecificamos todos os seus produtos para que a transição seja suave e lucrativa.</p>
+                </div>
+                <div class="solution-node">
+                    <span class="num">04 / AUDITORIA</span>
+                    <h3>Auditoria & Revisão Fiscal</h3>
+                    <p>Aplicamos metodologias de auditoria inspiradas nas Big4 para revisar cada detalhe da sua operação contábil. Nenhum número passa despercebido.</p>
+                </div>
+                <div class="solution-node">
+                    <span class="num">05 / ADVISORY</span>
+                    <h3>Contabilidade Consultiva</h3>
+                    <p>Mais do que registrar números, entregamos inteligência contábil. Nossos relatórios geram insights estratégicos para tomada de decisão.</p>
+                </div>
+                <div class="solution-node">
+                    <span class="num">06 / VALIDAÇÃO</span>
+                    <h3>Validação de Obrigações Acessórias</h3>
+                    <p>Revisamos cada entrega com lupa. SPED, ECD, ECF, DCTF — tudo conferido e validado para eliminar risco de multas e autuações.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIFFERENTIATORS -->
+    <section id="diferenciais" style="background: var(--veiga-white);">
+        <div class="container">
+            <div class="reveal">
+                <span class="eyebrow">Diferenciais</span>
+                <h2 class="section-heading">Não somos mais uma contabilidade.<br>Somos sua linha de defesa fiscal.</h2>
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card reveal">
+                    <div class="icon-premium"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M3 21h18"/><path d="M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4"/><path d="M5 21V10.85"/><path d="M19 21V10.85"/></svg></div>
+                    <div>
+                        <h4>Padrão Big4 de auditoria</h4>
+                        <p>Nossos métodos, sistemas e profissionais seguem os mesmos padrões de qualidade das maiores firmas de auditoria do mundo.</p>
+                    </div>
+                </div>
+                <div class="diff-card reveal">
+                    <div class="icon-premium"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
+                    <div>
+                        <h4>Atendimento artesanal</h4>
+                        <p>Nada de pacotes genéricos. Cada cliente é um projeto único. Conhecemos seu negócio profundamente para entregar soluções reais.</p>
+                    </div>
+                </div>
+                <div class="diff-card reveal">
+                    <div class="icon-premium"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+                    <div>
+                        <h4>Zero sinistros em 17 anos</h4>
+                        <p>Nenhum cliente prejudicado. Nenhuma ação judicial. Nossa reputação é nosso maior ativo — e seu maior escudo.</p>
+                    </div>
+                </div>
+                <div class="diff-card reveal">
+                    <div class="icon-premium"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                    <div>
+                        <h4>Equipe de elite</h4>
+                        <p>Nosso time é composto por especialistas com formação e experiência nos mais altos níveis da contabilidade brasileira.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+        <div class="container">
+            <div class="reveal" style="text-align: center; margin-bottom: 100px;">
+                <span class="eyebrow" style="justify-content: center;">Consultoria</span>
+                <h2 class="section-heading">Dúvidas Frequentes</h2>
+            </div>
+            <div class="faq-container">
+                <div class="faq-block reveal">
+                    <h4>"Já tenho um contador. Por que trocar?"</h4>
+                    <p>Não se trata de trocar — se trata de proteger. A maioria dos contadores oferece serviço operacional. Nós oferecemos blindagem estratégica com rigor de auditoria.</p>
+                </div>
+                <div class="faq-block reveal">
+                    <h4>"Contabilidade artesanal não é mais cara?"</h4>
+                    <p>Mais cara que multas milionárias ou tributos pagos indevidamente? Nosso investimento se paga com a economia e segurança que geramos para o seu caixa.</p>
+                </div>
+                <div class="faq-block reveal">
+                    <h4>"Como sei se realmente preciso disso?"</h4>
+                    <p>Através do nosso diagnóstico fiscal gratuito. Em poucos dias, você terá um relatório completo mostrando vulnerabilidades reais.</p>
+                </div>
+                <div class="faq-block reveal">
+                    <h4>"Vocês atendem empresas do meu porte?"</h4>
+                    <p>Nosso modelo é artesanal para se adaptar a cada cliente. Atendemos desde empresas em crescimento até operações de grande porte, sempre com excelência.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" id="whatsapp">
+        <div class="container reveal">
+            <h2>Descubra <em>gratuitamente</em> se sua empresa tem passivos ocultos</h2>
+            <a href="https://wa.me/5511919536110" class="cta-main" style="opacity: 1; animation: none;">
+                Quero meu diagnóstico gratuito
+            </a>
+        </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <div class="footer-locations">
+        <div class="container">
+            <div class="loc-grid stagger-children">
+                <div class="loc-card">
+                    <strong>SANTO ANDRÉ / SP</strong>
+                    <p>R. das Figueiras, 474<br>2º Andar – A – Jardim<br>CEP: 09080-300<br>(11) 4421-1010</p>
+                </div>
+                <div class="loc-card">
+                    <strong>SÃO PAULO / SP</strong>
+                    <p>Av. Faria Lima, 4055<br>5º Andar – Itaim Bibi<br>CEP: 04538-133<br>(11) 4421-1010</p>
+                </div>
+                <div class="loc-card">
+                    <strong>RECIFE / PE</strong>
+                    <p>Av. Antônio de Goes, 60<br>14º Andar – Pina<br>CEP: 51010-000</p>
+                </div>
+                <div class="loc-card">
+                    <strong>SINOP / MT</strong>
+                    <p>Av. das Acácias, 2103<br>Sala 26 – St. Res. Norte<br>CEP : 78550-306<br>(66) 99697-2200</p>
+                </div>
+                <div class="loc-card">
+                    <strong>MIAMI / EUA</strong>
+                    <p>501, East Las Olas Blvd<br>Suit 300 – Fort Lauderdale<br>Miami – Florida<br>33301 – EUA</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 VEIGA LAW — CONTABILIDADE & AUDITORIA DE ELITE. TODOS OS DIREITOS RESERVADOS.
+    </footer>
+
+    <script>
+    // ========================
+    // CUSTOM CURSOR
+    // ========================
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0;
+    let ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX + 'px';
+        dot.style.top = mouseY + 'px';
+    });
+
+    // Smooth ring follow
+    function animateRing() {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateRing);
+    }
+    animateRing();
+
+    // Hover states
+    document.querySelectorAll('a, button, .faq-block, .spec-node, .solution-node').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            dot.classList.add('hovering');
+            ring.classList.add('hovering');
+        });
+        el.addEventListener('mouseleave', () => {
+            dot.classList.remove('hovering');
+            ring.classList.remove('hovering');
+        });
+    });
+
+    // ========================
+    // SCROLL PROGRESS
+    // ========================
+    window.addEventListener('scroll', () => {
+        const progress = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+        document.getElementById('scrollProgress').style.width = progress + '%';
+
+        const nav = document.getElementById('mainNav');
+        nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // ========================
+    // HERO PARTICLES
+    // ========================
+    const container = document.getElementById('heroParticles');
+    for (let i = 0; i < 18; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 6 + 3;
+        p.style.cssText = `
+            width: ${size}px; height: ${size}px;
+            left: ${Math.random() * 100}%;
+            --dur: ${Math.random() * 20 + 18}s;
+            --delay: ${Math.random() * 15}s;
+            --drift: ${(Math.random() - 0.5) * 120}px;
+            --op: ${Math.random() * 0.04 + 0.02};
+        `;
+        container.appendChild(p);
+    }
+
+    // ========================
+    // HERO TITLE WORD REVEAL
+    // ========================
+    const heroTitle = document.getElementById('heroTitle');
+    if (heroTitle) {
+        const html = heroTitle.innerHTML;
+        // Process text nodes and em tags
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = html;
+        
+        let wordDelay = 0.5;
+        const wordStep = 0.09;
+
+        function wrapWords(node) {
+            if (node.nodeType === 3) {
+                // Text node
+                const words = node.textContent.split(/(\s+)/);
+                const frag = document.createDocumentFragment();
+                words.forEach(word => {
+                    if (/\s+/.test(word)) {
+                        frag.appendChild(document.createTextNode(word));
+                    } else if (word) {
+                        const wrap = document.createElement('span');
+                        wrap.className = 'word-wrap';
+                        const inner = document.createElement('span');
+                        inner.className = 'word-inner';
+                        inner.style.animationDelay = wordDelay + 's';
+                        inner.textContent = word;
+                        wrap.appendChild(inner);
+                        frag.appendChild(wrap);
+                        wordDelay += wordStep;
+                    }
+                });
+                node.replaceWith(frag);
+            } else if (node.nodeType === 1) {
+                Array.from(node.childNodes).forEach(wrapWords);
+            }
+        }
+
+        wrapWords(heroTitle);
+    }
+
+    // ========================
+    // COUNTER ANIMATION
+    // ========================
+    function animateCounter(el) {
+        const target = parseInt(el.dataset.target);
+        const suffix = el.dataset.suffix || '';
+        const duration = 2000;
+        const start = performance.now();
+
+        function update(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            // Ease out
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const current = Math.floor(eased * target);
+            el.textContent = current + suffix;
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    // ========================
+    // INTERSECTION OBSERVER (reveal + counters + stagger + eyebrows)
+    // ========================
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const el = entry.target;
+                el.classList.add('visible');
+
+                // Counter
+                if (el.classList.contains('stagger-children') && el.closest('.stats-section')) {
+                    el.querySelectorAll('h5[data-target]').forEach(h5 => animateCounter(h5));
+                }
+
+                // Eyebrow line
+                if (el.classList.contains('eyebrow')) {
+                    el.classList.add('visible');
+                }
+
+                observer.unobserve(el);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal, .stagger-children, .eyebrow').forEach(el => {
+        if (!el.classList.contains('visible')) {
+            observer.observe(el);
+        }
+    });
+
+    // ========================
+    // STAT shimmer on reveal
+    // ========================
+    const statObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                statObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.2 });
+
+    document.querySelectorAll('.stat-item').forEach(el => statObserver.observe(el));
+
+    // ========================
+    // FAQ
+    // ========================
+    document.querySelectorAll('.faq-block').forEach(block => {
+        block.addEventListener('click', () => {
+            const wasActive = block.classList.contains('active');
+            document.querySelectorAll('.faq-block').forEach(b => b.classList.remove('active'));
+            if (!wasActive) block.classList.add('active');
+        });
+    });
+
+    // ========================
+    // MAGNETIC BUTTON (subtle)
+    // ========================
+    document.querySelectorAll('.cta-main, .nav-cta').forEach(btn => {
+        btn.addEventListener('mousemove', (e) => {
+            const rect = btn.getBoundingClientRect();
+            const cx = rect.left + rect.width / 2;
+            const cy = rect.top + rect.height / 2;
+            const dx = (e.clientX - cx) * 0.2;
+            const dy = (e.clientY - cy) * 0.2;
+            btn.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        btn.addEventListener('mouseleave', () => {
+            btn.style.transform = '';
+        });
+    });
+
+    </script>
+</body>
+</html>
